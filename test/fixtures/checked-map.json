@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "repo": {
+    "fullName": "acme/tiny-shop",
+    "defaultBranch": "main",
+    "description": "A tiny shopping cart service"
+  },
+  "commit": {
+    "sha": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+    "short": "4b825dc",
+    "date": "2026-11-20T09:16:30Z"
+  },
+  "summary": "A small Express shopping cart service: an entry script starts the server, a cart route saves items to an in-memory store and totals prices.",
+  "parts": [
+    {
+      "id": "p1",
+      "name": "Entry and server",
+      "kind": "entry",
+      "purpose": "Starts the Express server on the configured port and mounts the cart routes.",
+      "paths": [
+        {
+          "path": "src/index.js",
+          "type": "file",
+          "read": true
+        },
+        {
+          "path": "src/server.js",
+          "type": "file",
+          "read": true
+        }
+      ],
+      "fileCount": 2
+    },
+    {
+      "id": "p2",
+      "name": "Cart API",
+      "kind": "interface",
+      "purpose": "The POST /cart/items route: stores an item and answers with the new total.",
+      "paths": [
+        {
+          "path": "src/routes",
+          "type": "dir",
+          "read": false
+        }
+      ],
+      "fileCount": 1
+    },
+    {
+      "id": "p3",
+      "name": "Pricing",
+      "kind": "core",
+      "purpose": "Adds up item prices in whole cents to avoid rounding errors.",
+      "paths": [
+        {
+          "path": "src/lib",
+          "type": "dir",
+          "read": false
+        }
+      ],
+      "fileCount": 1
+    },
+    {
+      "id": "p4",
+      "name": "Item store",
+      "kind": "data",
+      "purpose": "Keeps the cart items in memory and lists them.",
+      "paths": [
+        {
+          "path": "src/db",
+          "type": "dir",
+          "read": false
+        }
+      ],
+      "fileCount": 1
+    },
+    {
+      "id": "p5",
+      "name": "Tests",
+      "kind": "tests",
+      "purpose": "Checks the total price calculation.",
+      "paths": [
+        {
+          "path": "test",
+          "type": "dir",
+          "read": false
+        },
+        {
+          "path": "package.json",
+          "type": "file",
+          "read": true
+        },
+        {
+          "path": "README.md",
+          "type": "file",
+          "read": true
+        }
+      ],
+      "fileCount": 3
+    }
+  ],
+  "links": [
+    {
+      "from": "p1",
+      "to": "p2",
+      "label": "mounts routes",
+      "evidencePath": "src/server.js",
+      "evidenceQuote": "app.use('/cart', cartRouter);"
+    },
+    {
+      "from": "p2",
+      "to": "p4",
+      "label": "saves items",
+      "evidencePath": "src/routes/cart.js",
+      "evidenceQuote": "import { saveItem, listItems } from '../db/store.js';"
+    },
+    {
+      "from": "p2",
+      "to": "p3",
+      "label": "totals prices",
+      "evidencePath": "src/routes/cart.js",
+      "evidenceQuote": "import { totalPrice } from '../lib/price.js';"
+    },
+    {
+      "from": "p5",
+      "to": "p3",
+      "label": "tests totals",
+      "evidencePath": "test/cart.test.js",
+      "evidenceQuote": "import { totalPrice } from '../src/lib/price.js';"
+    }
+  ],
+  "filesRead": [
+    "README.md",
+    "package.json",
+    "src/index.js",
+    "src/server.js",
+    "src/routes/cart.js",
+    "src/db/store.js",
+    "src/lib/price.js",
+    "test/cart.test.js"
+  ],
+  "counts": {
+    "treeFiles": 11,
+    "filesRead": 8,
+    "linksProposed": 5,
+    "linksKept": 4
+  }
+}

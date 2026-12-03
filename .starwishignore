@@ -1,0 +1,22 @@
+# Not uploaded to Starwish (same syntax as .gitignore). Starwish uploads whatever neither ignore file names.
+node_modules/
+.git/
+__pycache__/
+*.log
+# Keys go in with `starwish credentials set <name>`, never in a file.
+.env
+.env.*
+# Local-only work: local runs, tests, dev run records and showcase samples never go to the work machine.
+# A leading slash keeps each pattern to the top level (a bare "local/" would also match deeper folders).
+/local/
+/local-runs/
+/test/
+/starwish-runs/
+/showcase/
+# The build's own files: kept in git, so also in the public repo, but not uploaded, because the agent's model
+# can read whatever is uploaded.
+/DESIGN.md
+/plan.json
+/dev-requests.json
+/local-inputs.json
+.DS_Store

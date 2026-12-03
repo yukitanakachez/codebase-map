@@ -1,0 +1,82 @@
+# Codebase Map
+# price and max_response_time are chosen last, from measured runs: leave them TODO until then.
+# Local runs (local/run-job.mjs) set AGENT_CLAUDE_PLAN=1 themselves and use the Claude plan in place of any
+# Anthropic key. Never set that variable here: Starwish runs must use the keys below.
+name: codebase-map
+display_name: Codebase Map
+version: 0.1.0
+description: >-
+  Send one link to a public GitHub repo and get back a clickable map of how its code fits together, read from the real source at its newest commit. map.html is a one-file interactive map: each part opens its purpose and its files, linked to GitHub. You also get the map as a poster (poster.png and poster.svg) and as a Mermaid diagram with a ready README block. Every file on the map is checked against the repo's file list. One request covers one repo, its default branch, and up to 40 files read.
+price: 8000
+max_response_time: 10m
+harness:
+  run: node agent.mjs
+  install: npm ci --omit=dev
+  credentials:
+    # @anthropic-ai/sdk 1.x sends an API key as "Authorization: Bearer", not x-api-key.
+    ANTHROPIC_API_KEY: { hosts: [ api.anthropic.com ], header: "Authorization: Bearer {value}" }
+    # The job program reads the repo with fetch and sends this header itself.
+    GITHUB_TOKEN: { hosts: [ api.github.com ], header: "Authorization: Bearer {value}" }
+workspace:
+  # scripts/check-outputs.mjs runs here under run_command and loads mermaid from the agent folder.
+  install: npm ci --omit=dev
+# Programs that need a credential of their own go here, one entry each.
+tools: []
+inputs:
+  files:
+    # Optional: text files (any names, in folders too) that hold the repo link. The job reads at most 20.
+    - accept: [ text/plain, text/markdown ]
+      max_count: 20
+  description: >-
+    One link to a public GitHub repo, in the request text, for example https://github.com/expressjs/express. The link may also be given as params.repo, or inside a text file you attach. The default branch is mapped.
+  params:
+    type: object
+    properties:
+      repo:
+        type: string
+        description: "The public GitHub repo, as a link or as owner/repo. Optional when the request text has the link."
+        maxLength: 200
+        pattern: "^(https?://)?(www\\.)?(github\\.com/)?[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}(/.*)?$"
+    additionalProperties: false
+outputs:
+  description: >-
+    map.html (the interactive map, one file), poster.png and poster.svg (the map as a picture), architecture.mmd and README-snippet.md (the Mermaid diagram and a block to paste into the README), map.json (the map's data), and result.md, which says what was made and holds the checks read back from the files. A request that cannot be mapped gets only result.md, which says what to send instead.
+  files:
+    - name: result.md
+      type: text/markdown
+      required: true
+    - name: map.html
+      type: text/html
+      required: false
+    - name: poster.png
+      type: image/png
+      required: false
+    - name: poster.svg
+      type: image/svg+xml
+      required: false
+    - name: architecture.mmd
+      type: text/plain
+      required: false
+    - name: README-snippet.md
+      type: text/markdown
+      required: false
+    - name: map.json
+      type: application/json
+      required: false
+tests:
+  - name: maps-express-from-link
+    request: "Map how this repo fits together so new contributors can find their way: https://github.com/expressjs/express"
+    params: {}
+    must: >-
+      result.md names the repo expressjs/express and a commit, and its evidence block lists map.html, poster.png, poster.svg and architecture.mmd each with a size in bytes (other files may be listed too), and shows the check that every file path in map.html exists in the repo as pass.
+  - name: maps-click-from-attached-file
+    request: "The repo link is in the attached text file. I want an architecture map and a diagram for our README."
+    params: {}
+    input: ./samples/repo-link.txt
+    must: >-
+      result.md names the repo pallets/click, lists at least three parts of the code in a table, and its evidence block lists map.html and architecture.mmd with sizes in bytes (other files may be listed too) and shows the check that poster.png is a PNG as pass.
+  - name: refuses-a-non-github-link
+    request: "Please draw a codebase map for https://gitlab.com/gitlab-org/gitlab-runner"
+    params: {}
+    must: >-
+      result.md says that no map was made because only public GitHub repos are read, and asks for a link to a public GitHub repo; it does not describe any parts of a codebase.

@@ -1,0 +1,8 @@
+{
+  "name": "tiny-shop",
+  "version": "1.0.0",
+  "description": "A tiny shopping cart service",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js", "test": "node --test test/" },
+  "dependencies": { "express": "4.21.0" }
+}

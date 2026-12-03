@@ -1,0 +1,12 @@
+Hi! Notes for the codebase map job.
+
+Our project lives here: https://github.com/sindresorhus/ky
+Please map the default branch.
+
+Some background, in case it helps: ky is a small HTTP client built on top of fetch. We are writing
+contributor docs and want new people to see at a glance how the main pieces fit together: where a
+request is built, where retries and hooks happen, and where errors come from. The poster will go on
+the docs landing page and the Mermaid diagram into the README, so please keep the part names short
+and plain. We do not need the test folder or the build scripts covered in any detail.
+
+Thanks!

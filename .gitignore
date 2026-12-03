@@ -1,0 +1,8 @@
+# Never committed.
+node_modules/
+local-runs/
+.env
+.env.local
+.env.*
+starwish-runs/
+.DS_Store

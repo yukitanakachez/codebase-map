@@ -1,0 +1,15 @@
+{
+  "stop_reason": "end_turn",
+  "parsed_output": {
+    "summary": "A shopping cart service.",
+    "parts": [
+      { "id": "entry", "name": "Entry", "kind": "entry", "purpose": "Starts the server.", "paths": ["src/index.js"] },
+      { "id": "api", "name": "API", "kind": "interface", "purpose": "Routes.", "paths": ["src/nope.js", "src/api/"] },
+      { "id": "core", "name": "Core", "kind": "core", "purpose": "Pricing.", "paths": ["src/lib/price.js"] },
+      { "id": "jobs", "name": "Jobs", "kind": "feature", "purpose": "Background jobs.", "paths": ["src/jobs"] }
+    ],
+    "links": [
+      { "from": "entry", "to": "core", "label": "uses pricing", "evidence_path": "src/index.js", "evidence_quote": "import { priceAll } from './lib/price.js';" }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": 424242,
+  "name": "tiny-shop",
+  "full_name": "acme/tiny-shop",
+  "private": false,
+  "owner": { "login": "acme", "type": "Organization" },
+  "html_url": "https://github.com/acme/tiny-shop",
+  "description": "A tiny shopping cart service",
+  "fork": false,
+  "size": 118,
+  "default_branch": "main",
+  "language": "JavaScript",
+  "topics": ["shop", "cart", "express"],
+  "visibility": "public"
+}

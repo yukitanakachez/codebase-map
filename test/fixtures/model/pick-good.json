@@ -1,0 +1,18 @@
+{
+  "stop_reason": "end_turn",
+  "parsed_output": {
+    "paths": [
+      "package.json",
+      "README.md",
+      "src/index.js",
+      "src/server.js",
+      "src/routes/cart.js",
+      "src/db/store.js",
+      "src/lib/price.js",
+      "test/cart.test.js",
+      "src/made/up.js",
+      "docs/imaginary.md",
+      "logo.png"
+    ]
+  }
+}

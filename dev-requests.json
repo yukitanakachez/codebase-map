@@ -1,0 +1,5 @@
+[
+  { "label": "express-link-in-text", "request": "Map how this repo fits together so new contributors can find their way: https://github.com/expressjs/express", "params": {}, "files": [] },
+  { "label": "gin-repo-in-params", "request": "I maintain a Go web framework and want an architecture page for the docs.", "params": { "repo": "gin-gonic/gin" }, "files": [] },
+  { "label": "ky-link-in-file", "request": "Link attached. A poster and a README diagram, please.", "params": {}, "files": ["samples/ky-link.txt"] }
+]

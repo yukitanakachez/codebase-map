@@ -1,0 +1,5 @@
+[
+  { "label": "ky-link-in-text", "request": "Make a codebase map of https://github.com/sindresorhus/ky for our contributor docs.", "params": {}, "files": [] },
+  { "label": "click-link-in-file", "request": "The repo link is in the attached text file. I want an architecture map and a diagram for our README.", "params": {}, "files": ["samples/repo-link.txt"] },
+  { "label": "no-link-refused", "request": "Can you map my codebase? It is a Django app with a React front end.", "params": {}, "files": [] }
+]
